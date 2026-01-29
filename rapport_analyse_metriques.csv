@@ -1,0 +1,11 @@
+Rang,Profil_Pont (Betweenness),Score_Pont,Profil_Influent (PageRank),Score_PageRank
+1,Elon Musk,0.0643,Elon Musk,0.1167
+2,Sam Altman,0.0468,Satya Nadella,0.0837
+3,Satya Nadella,0.0292,Lex Fridman,0.0827
+4,Lex Fridman,0.0292,Sam Altman,0.0793
+5,Bill Gates,0.0000,Yann LeCun,0.0712
+6,Mark Zuckerberg,0.0000,Andrew Ng,0.0712
+7,Jeff Bezos,0.0000,MrBeast,0.0712
+8,Tim Cook,0.0000,Marques Brownlee,0.0712
+9,Jensen Huang,0.0000,Paul Graham,0.0712
+10,Vitalik Buterin,0.0000,Naval Ravikant,0.0712
