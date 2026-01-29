@@ -4,136 +4,110 @@ import csv
 import os
 
 # =============================================================================
-# UTILITAIRES : GESTION DONNÉES ET MODE DÉMO
+# 1. CHARGEMENT DES DONNÉES DU GROUPE (Elon Musk, Bill Gates...)
 # =============================================================================
 
-def creer_graphe_demo():
+def creer_graphe_projet():
     """
-    Génère un graphe par défaut (Karate Club) pour permettre l'exécution 
-    autonome du script sans dépendance externe.
+    Reconstitution exacte du graphe du projet (données de analysereseau.py).
     """
-    print("⚠️  MODE DÉMO ACTIVÉ : Utilisation du dataset 'Karate Club'.")
-    G_demo = nx.karate_club_graph()
-    G_demo.add_edge(0, 33) # Renforcement artificiel pour la démonstration
-    return G_demo
+    print("🌍 CHARGEMENT : Importation du réseau 'Influenceurs Tech'...")
+    G = nx.Graph()
+
+    # Liste des influenceurs (Copie exacte de ton fichier groupe)
+    influenceurs = [
+        "Elon Musk", "Bill Gates", "Mark Zuckerberg", "Jeff Bezos", "Tim Cook",
+        "Sam Altman", "Jensen Huang", "Satya Nadella", "Vitalik Buterin", "Jack Dorsey",
+        "Yann LeCun", "Andrew Ng", "Demis Hassabis", "MrBeast", "Marques Brownlee",
+        "Lex Fridman", "Joe Rogan", "Paul Graham", "Naval Ravikant", "Cathie Wood"
+    ]
+    G.add_nodes_from(influenceurs)
+
+    # Liste des liens (Copie exacte de ton fichier groupe)
+    liens = [
+        ("Elon Musk", "Jack Dorsey"), ("Elon Musk", "Sam Altman"), ("Elon Musk", "Lex Fridman"),
+        ("Bill Gates", "Satya Nadella"), ("Sam Altman", "Satya Nadella"), ("Yann LeCun", "Andrew Ng"),
+        ("Marques Brownlee", "MrBeast"), ("Lex Fridman", "Joe Rogan"), ("Naval Ravikant", "Paul Graham")
+    ]
+    G.add_edges_from(liens)
+    
+    return G
+
+# =============================================================================
+# 2. FONCTIONS D'EXPORT ET VISUALISATION (Ton code Pro)
+# =============================================================================
 
 def sauvegarder_resultats_csv(data_betweenness, data_pagerank, filename="rapport_analyse_metriques.csv"):
-    """
-    Exporte les résultats calculés dans un fichier CSV structuré.
-    Colonnes : Rang, Nom (Intermédiarité), Score, Nom (PageRank), Score.
-    """
     try:
         with open(filename, mode='w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file)
-            # En-têtes du fichier CSV
             writer.writerow(["Rang", "Profil_Pont (Betweenness)", "Score_Pont", "Profil_Influent (PageRank)", "Score_PageRank"])
-            
             limit = min(10, len(data_betweenness))
-            
             for i in range(limit):
                 nom_b, score_b = data_betweenness[i]
                 nom_p, score_p = data_pagerank[i]
-                # Formatage des scores à 4 décimales pour la précision
                 writer.writerow([i+1, nom_b, f"{score_b:.4f}", nom_p, f"{score_p:.4f}"])
-                
-        print(f"💾 Export réussi : '{filename}' généré.")
+        print(f"💾 Export réussi : '{filename}' généré avec les VRAIS noms.")
     except Exception as e:
-        print(f"❌ Erreur critique lors de l'export CSV : {e}")
-
-# =============================================================================
-# MODULE DE VISUALISATION AVANCÉE
-# =============================================================================
+        print(f"❌ Erreur CSV : {e}")
 
 def visualiser_influence(G, betweenness, pagerank):
-    """
-    Génère une cartographie visuelle du réseau.
-    - La taille des nœuds dépend du score PageRank (Influence).
-    - La couleur des nœuds dépend du score Betweenness (Contrôle du flux).
-    """
-    plt.figure(figsize=(12, 10))
+    plt.figure(figsize=(14, 12)) # Plus grand pour lire les noms
     
-    # Normalisation des tailles pour l'affichage graphique
-    node_sizes = [pagerank.get(node, 0) * 5000 for node in G.nodes()]
-    
-    # Mapping des couleurs selon l'intermédiarité
+    # Tailles et Couleurs
+    node_sizes = [pagerank.get(node, 0) * 8000 for node in G.nodes()] # x8000 car PageRank petit
     node_colors = [betweenness.get(node, 0) for node in G.nodes()]
     
-    # Algorithme de spatialisation (Spring Layout) pour écarter les nœuds
-    pos = nx.spring_layout(G, seed=42, k=0.15)
+    pos = nx.spring_layout(G, seed=42, k=0.3) # k=0.3 écarte plus les nœuds
     
-    # Rendu graphique
-    nodes = nx.draw_networkx_nodes(G, pos, 
-                                   node_size=node_sizes, 
-                                   node_color=node_colors, 
-                                   cmap=plt.cm.plasma, 
-                                   alpha=0.9)
-    
+    # Dessin
+    nodes = nx.draw_networkx_nodes(G, pos, node_size=node_sizes, node_color=node_colors, cmap=plt.cm.plasma, alpha=0.9)
     nx.draw_networkx_edges(G, pos, alpha=0.3, edge_color='gray')
-    nx.draw_networkx_labels(G, pos, font_size=8, font_weight='bold')
     
-    plt.colorbar(nodes, label="Indice de Centralité d'Intermédiarité")
-    plt.title("Analyse Topologique : Influence & Points de Contrôle", fontsize=14)
+    # Étiquettes (Noms décalés pour ne pas être cachés par les points)
+    nx.draw_networkx_labels(G, pos, font_size=9, font_weight='bold', verticalalignment="bottom")
+    
+    plt.colorbar(nodes, label="Score Intermédiarité (Ponts)")
+    plt.title("Cartographie : Qui sont les vrais leaders Tech ?", fontsize=16)
     plt.axis('off')
     
-    filename = "visualisation_reseau_analyse.png"
+    filename = "visuel_influence_tech.png"
     plt.savefig(filename, dpi=300, bbox_inches='tight')
-    print(f"🖼️  Visualisation générée : '{filename}'")
+    print(f"🖼️  Image générée : '{filename}'")
     plt.show()
 
 # =============================================================================
-# LOGIQUE PRINCIPALE D'ANALYSE
+# 3. EXÉCUTION
 # =============================================================================
 
 def executer_analyse_strategique(G):
-    """
-    Fonction maîtresse qui orchestre le calcul des métriques et la génération des rapports.
-    Retourne les dictionnaires de résultats pour une utilisation ultérieure.
-    """
     print("\n" + "#" * 60)
-    print(">>> DÉMARRAGE DU MODULE D'ANALYSE STRATÉGIQUE")
+    print(">>> ANALYSE D'INFLUENCE SUR LE RÉSEAU RÉEL")
     print("#" * 60)
 
-    # 1. Calcul de la Centralité d'Intermédiarité (Betweenness)
-    # Identifie les nœuds qui relient les communautés entre elles.
-    print("1️⃣  Calcul des indicateurs de flux (Betweenness)...")
+    # Calculs
     betweenness = nx.betweenness_centrality(G, normalized=True)
     top_betweenness = sorted(betweenness.items(), key=lambda x: x[1], reverse=True)
 
-    # 2. Calcul du PageRank (Algorithme de réputation)
-    # Identifie les nœuds disposant d'une influence qualitative.
-    print("2️⃣  Calcul des indicateurs de réputation (PageRank)...")
     try:
         pagerank = nx.pagerank(G, alpha=0.85)
     except:
-        # Fallback en cas de non-convergence sur certains graphes complexes
         pagerank = {n: 0 for n in G.nodes()}
     top_pagerank = sorted(pagerank.items(), key=lambda x: x[1], reverse=True)
 
-    # 3. Affichage console synthétique
-    print("\n--- 🏆 TOP 3 : PASSEURS D'INFORMATION (PONTS) ---")
+    # Affichage
+    print("\n--- 🏆 LES PONTS (Ceux qui connectent les groupes) ---")
     for i, (n, s) in enumerate(top_betweenness[:3], 1):
-        print(f"{i}. {n} (Score: {s:.4f})")
+        print(f"{i}. {n} ({s:.4f})")
 
-    print("\n--- 💎 TOP 3 : LEADERS D'OPINION (PAGERANK) ---")
+    print("\n--- 💎 LES INFLUENTS (PageRank) ---")
     for i, (n, s) in enumerate(top_pagerank[:3], 1):
-        print(f"{i}. {n} (Score: {s:.4f})")
+        print(f"{i}. {n} ({s:.4f})")
     
-    # 4. Sauvegarde des données
     sauvegarder_resultats_csv(top_betweenness, top_pagerank)
-
-    # 5. Génération du graphique
-    print("\n3️⃣  Génération de la matrice visuelle...")
     visualiser_influence(G, betweenness, pagerank)
 
-    return top_betweenness, top_pagerank
-
-# =============================================================================
-# POINT D'ENTRÉE (EXECUTION AUTONOME)
-# =============================================================================
-
 if __name__ == "__main__":
-    # Vérification de l'environnement : Si 'G' n'existe pas, on charge la démo.
-    if 'G' not in locals():
-        G = creer_graphe_demo()
-    
+    # On utilise maintenant la fonction PROJET, plus la démo
+    G = creer_graphe_projet()
     executer_analyse_strategique(G)

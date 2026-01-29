@@ -50,3 +50,38 @@ print("\n--- CLASSEMENT PAR PROXIMITÉ (Les plus centraux) ---")
 top_proximite = sorted(centralite_proximite.items(), key=lambda x: x[1], reverse=True)[:5]
 for nom, score in top_proximite:
     print(f"{nom}: {score:.3f}")
+# =============================================================================
+# PARTIE 3 : ANALYSE D'INFLUENCE (Intermédiarité & PageRank)
+# Ajouté par l'Analyste d'Influence
+# =============================================================================
+
+print("\n--- DÉBUT DE L'ANALYSE D'INFLUENCE (Tâche 3) ---")
+
+# 1. Calcul de l'Intermédiarité (Betweenness Centrality)
+# Identifie les "ponts" ou passeurs d'information
+betweenness_dict = nx.betweenness_centrality(G)
+
+# Trier et afficher le Top 5 Intermédiarité
+sorted_betweenness = sorted(betweenness_dict.items(), key=lambda item: item[1], reverse=True)
+print("\nTop 5 - Intermédiarité (Les Ponts) :")
+for node, score in sorted_betweenness[:5]:
+    print(f"- {node} : {score:.4f}")
+
+# 2. Calcul du PageRank
+# Identifie l'influence qualitative (être connecté aux connectés)
+pagerank_dict = nx.pagerank(G)
+
+# Trier et afficher le Top 5 PageRank
+sorted_pagerank = sorted(pagerank_dict.items(), key=lambda item: item[1], reverse=True)
+print("\nTop 5 - PageRank (L'Algorithme de Google) :")
+for node, score in sorted_pagerank[:5]:
+    print(f"- {node} : {score:.4f}")
+
+# Comparaison rapide (Optionnel pour l'analyse)
+top_degre = sorted(nx.degree_centrality(G).items(), key=lambda x: x[1], reverse=True)[0][0]
+top_pagerank = sorted_pagerank[0][0]
+
+if top_degre != top_pagerank:
+    print(f"\n[Observation] Le plus populaire (Degré) est {top_degre}, mais le plus influent (PageRank) est {top_pagerank}.")
+else:
+    print(f"\n[Observation] {top_degre} est à la fois le plus populaire et le plus influent.")
