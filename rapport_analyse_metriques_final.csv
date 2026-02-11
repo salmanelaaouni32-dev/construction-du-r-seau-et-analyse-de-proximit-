@@ -1,21 +1,21 @@
 Utilisateur,Degré,Proximité,Intermédiarité,PageRank
-Elon Musk,0.211,0.281,0.123,0.117
-Bill Gates,0.105,0.198,0.015,0.06
-Mark Zuckerberg,0.053,0.14,0.0,0.038
-Jeff Bezos,0.0,0.0,0.0,0.01
-Tim Cook,0.0,0.0,0.0,0.01
-Sam Altman,0.158,0.225,0.056,0.09
-Jensen Huang,0.0,0.0,0.0,0.01
-Satya Nadella,0.105,0.168,0.006,0.061
-Vitalik Buterin,0.0,0.0,0.0,0.01
-Jack Dorsey,0.105,0.198,0.041,0.067
-Yann LeCun,0.053,0.053,0.0,0.063
-Andrew Ng,0.053,0.053,0.0,0.063
-Demis Hassabis,0.053,0.153,0.0,0.035
-MrBeast,0.053,0.053,0.0,0.063
-Marques Brownlee,0.053,0.053,0.0,0.063
-Lex Fridman,0.105,0.198,0.041,0.067
-Joe Rogan,0.053,0.14,0.0,0.038
-Paul Graham,0.053,0.053,0.0,0.063
-Naval Ravikant,0.053,0.053,0.0,0.063
-Cathie Wood,0.0,0.0,0.0,0.01
+Elon Musk,0.158,0.189,0.064,0.117
+Bill Gates,0.053,0.1,0.0,0.046
+Mark Zuckerberg,0.0,0.0,0.0,0.011
+Jeff Bezos,0.0,0.0,0.0,0.011
+Tim Cook,0.0,0.0,0.0,0.011
+Sam Altman,0.105,0.172,0.047,0.079
+Jensen Huang,0.0,0.0,0.0,0.011
+Satya Nadella,0.105,0.135,0.029,0.084
+Vitalik Buterin,0.0,0.0,0.0,0.011
+Jack Dorsey,0.053,0.126,0.0,0.044
+Yann LeCun,0.053,0.053,0.0,0.071
+Andrew Ng,0.053,0.053,0.0,0.071
+Demis Hassabis,0.0,0.0,0.0,0.011
+MrBeast,0.053,0.053,0.0,0.071
+Marques Brownlee,0.053,0.053,0.0,0.071
+Lex Fridman,0.105,0.146,0.029,0.083
+Joe Rogan,0.053,0.105,0.0,0.046
+Paul Graham,0.053,0.053,0.0,0.071
+Naval Ravikant,0.053,0.053,0.0,0.071
+Cathie Wood,0.0,0.0,0.0,0.011
